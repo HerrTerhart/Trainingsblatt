@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trainingsblatt: Vierecke</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+        }
+        .solution-content {
+            transition: all 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .solution-content.open {
+            max-height: 1000px; 
+            opacity: 1;
+            margin-top: 1rem;
+        }
+        .math-text {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+        }
+        .trapez-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Header -->
+        <header class="bg-white rounded-2xl shadow-lg p-6 md:p-10 mb-8 border-t-8 border-indigo-500 text-center">
+            <h1 class="text-3xl md:text-4xl font-extrabold text-indigo-600 mb-4">
+                <i class="fa-solid fa-shapes mr-2"></i> Trainingsblatt: Vierecke
+            </h1>
+            <p class="text-xl font-semibold text-gray-700 mb-2">Fit für die Klassenarbeit!</p>
+            <div class="bg-indigo-50 text-indigo-800 p-4 rounded-xl inline-block mt-4 text-left border border-indigo-100">
+                <p class="font-bold mb-1"><i class="fa-solid fa-circle-info mr-2"></i>Tipp für dich:</p>
+                <p>Bearbeite dieses Blatt so, als wäre es die echte Klassenarbeit. Lege dir dein Geodreieck, den Zirkel, deinen Taschenrechner und dein <strong>Chromebook</strong> bereit.</p>
+            </div>
+        </header>
+
+        <!-- TEIL 1 -->
+        <h2 class="text-2xl font-bold text-blue-700 mb-6 flex items-center">
+            <i class="fa-solid fa-laptop-code mr-3 text-3xl"></i> TEIL 1: Arbeiten mit GeoGebra
+        </h2>
+
+        <!-- Aufgabe 1 -->
+        <div class="bg-white rounded-2xl shadow-md p-6 mb-6 border-l-4 border-blue-500">
+            <h3 class="text-xl font-bold text-gray-800 mb-3">Aufgabe 1: Digitale Konstruktion einer Raute</h3>
+            <div class="text-gray-700 space-y-2 mb-6">
+                <p>Gegeben ist eine Raute mit der Seitenlänge <span class="math-text">a = 5 cm</span> und dem Winkel <span class="math-text">&alpha; = 50&deg;</span> (unten links).</p>
+                <ul class="list-[lower-alpha] pl-5 space-y-1">
+                    <li>Zeichne zuerst eine kleine Planfigur in dein Heft und markiere, was gegeben ist. <em>(Denke daran: Was gilt für die Seiten einer Raute?)</em></li>
+                    <li>Konstruiere die Raute sauber in GeoGebra.</li>
+                    <li>Lass dir in GeoGebra den Flächeninhalt der Raute anzeigen und notiere das Ergebnis in dein Heft.</li>
+                </ul>
+            </div>
+            
+            <button onclick="toggleSolution('sol1', this)" class="bg-blue-100 text-blue-700 hover:bg-blue-200 font-bold py-2 px-4 rounded-lg transition duration-200 flex items-center">
+                <i class="fa-solid fa-eye mr-2"></i> Lösung anzeigen
+            </button>
+            
+            <div id="sol1" class="solution-content bg-green-50 border border-green-200 rounded-xl p-5">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fa-solid fa-check-circle mr-2"></i>Lösung:</h4>
+                <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                    <li><strong>a) Planfigur:</strong> Du solltest eine Raute skizziert haben. Wichtig: Bei der Raute sind <strong>alle 4 Seiten gleich lang</strong> (<span class="math-text">a = 5 cm</span>). Der Winkel &alpha; (50&deg;) liegt unten links.</li>
+                    <li><strong>b) GeoGebra:</strong> Deine Raute sollte alle Seitenlängen von genau 5 aufweisen.</li>
+                    <li><strong>c) Flächeninhalt:</strong> Wenn du die Raute in GeoGebra richtig konstruiert hast und das Werkzeug für den Flächeninhalt nutzt, solltest du einen wert von ca. <strong>19,15</strong> ablesen.</li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-green-200">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" class="form-checkbox h-5 w-5 text-green-600 rounded" onchange="checkConfetti(this)">
+                        <span class="text-green-800 font-bold">Habe ich richtig gelöst!</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aufgabe 2 -->
+        <div class="bg-white rounded-2xl shadow-md p-6 mb-10 border-l-4 border-blue-500">
+            <h3 class="text-xl font-bold text-gray-800 mb-3">Aufgabe 2: Vierecke im Koordinatensystem</h3>
+            <div class="text-gray-700 space-y-2 mb-6">
+                <p>Gegeben sind die Punkte A(2 | 1), B(6 | 2), C(8 | 6) und D(4 | 5).</p>
+                <ul class="list-[lower-alpha] pl-5 space-y-1">
+                    <li>Trage die Punkte in ein GeoGebra-Koordinatensystem ein und verbinde sie.</li>
+                    <li>Um welches spezielle Viereck handelt es sich? Notiere den Namen in dein Heft.</li>
+                    <li>Zeichne in GeoGebra die Diagonale e (von Punkt A nach Punkt C) ein und notiere ihre Länge in dein Heft.</li>
+                </ul>
+            </div>
+            
+            <button onclick="toggleSolution('sol2', this)" class="bg-blue-100 text-blue-700 hover:bg-blue-200 font-bold py-2 px-4 rounded-lg transition duration-200 flex items-center">
+                <i class="fa-solid fa-eye mr-2"></i> Lösung anzeigen
+            </button>
+            
+            <div id="sol2" class="solution-content bg-green-50 border border-green-200 rounded-xl p-5">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fa-solid fa-check-circle mr-2"></i>Lösung:</h4>
+                <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                    <li><strong>b)</strong> Es handelt sich um ein <strong>Parallelogramm</strong> (die gegenüberliegenden Seiten sind parallel und gleich lang, aber nicht alle vier Seiten sind gleich lang).</li>
+                    <li><strong>c)</strong> Wenn du in GeoGebra die Strecke von A nach C messen lässt, erhältst du eine Länge von ca. <strong>7,8 LE</strong> (Längeneinheiten).</li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-green-200">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" class="form-checkbox h-5 w-5 text-green-600 rounded" onchange="checkConfetti(this)">
+                        <span class="text-green-800 font-bold">Habe ich richtig gelöst!</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- TEIL 2 -->
+        <h2 class="text-2xl font-bold text-orange-600 mb-6 flex items-center mt-12">
+            <i class="fa-solid fa-pen-ruler mr-3 text-3xl"></i> TEIL 2: Schriftlicher Teil (im Heft)
+        </h2>
+
+        <!-- Aufgabe 3 -->
+        <div class="bg-white rounded-2xl shadow-md p-6 mb-6 border-l-4 border-orange-400">
+            <h3 class="text-xl font-bold text-gray-800 mb-3">Aufgabe 3: Berechnungen am Trapez</h3>
+            
+            <div class="flex flex-col md:flex-row items-center gap-6 mb-6">
+                <!-- Korrigierte Trapez SVG Einbettung -->
+                <div class="trapez-container">
+                    <svg width="220" height="140" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Das Trapez (gleichschenklig) -->
+                        <path d="M40,110 L180,110 L140,40 L80,40 Z" fill="#e0e7ff" stroke="#4f46e5" stroke-width="3" />
+                        
+                        <!-- Beschriftungen der Seiten -->
+                        <text x="110" y="125" text-anchor="middle" font-size="14" font-weight="bold" fill="#374151">a</text>
+                        <text x="110" y="32" text-anchor="middle" font-size="14" font-weight="bold" fill="#374151">c</text>
+                        <text x="170" y="75" text-anchor="middle" font-size="14" font-weight="bold" fill="#374151">b</text>
+                        <text x="50" y="75" text-anchor="middle" font-size="14" font-weight="bold" fill="#374151">d</text>
+                        
+                        <!-- Vertikale Höhe h (Korrektur: Senkrecht nach unten von der oberen Ecke) -->
+                        <line x1="80" y1="40" x2="80" y2="110" stroke="#ef4444" stroke-width="2" stroke-dasharray="4" />
+                        
+                        <!-- Symbol für den rechten Winkel an der Höhe -->
+                        <path d="M80,100 L90,100 L90,110" fill="none" stroke="#ef4444" stroke-width="1" />
+                        <circle cx="84" cy="106" r="1.5" fill="#ef4444" />
+                        
+                        <text x="74" y="80" text-anchor="end" font-size="14" font-weight="bold" fill="#ef4444">h</text>
+                    </svg>
+                </div>
+                
+                <div class="text-gray-700 space-y-2">
+                    <p>Gegeben ist ein gleichschenkliges Trapez mit folgenden Maßen:</p>
+                    <p>Grundseite <span class="math-text">a = 8 cm</span>, parallele Seite <span class="math-text">c = 4 cm</span>. Die beiden schrägen Seiten sind jeweils <span class="math-text">b = 3,6 cm</span> und <span class="math-text">d = 3,6 cm</span> lang. Die Höhe beträgt <span class="math-text">h = 3 cm</span>.</p>
+                </div>
+            </div>
+
+            <div class="text-gray-700 mb-6">
+                <ul class="list-[lower-alpha] pl-5 space-y-1 mt-3">
+                    <li>Berechne den Umfang des Trapezes. Notiere deinen Rechenweg.</li>
+                    <li>Berechne den Flächeninhalt des Trapezes. Notiere zuerst die Formel und setze dann ein.</li>
+                </ul>
+            </div>
+            
+            <button onclick="toggleSolution('sol3', this)" class="bg-orange-100 text-orange-700 hover:bg-orange-200 font-bold py-2 px-4 rounded-lg transition duration-200 flex items-center">
+                <i class="fa-solid fa-eye mr-2"></i> Lösung anzeigen
+            </button>
+            
+            <div id="sol3" class="solution-content bg-green-50 border border-green-200 rounded-xl p-5">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fa-solid fa-check-circle mr-2"></i>Lösung:</h4>
+                <ul class="list-disc pl-5 space-y-3 text-gray-700">
+                    <li><strong>a) Umfang:</strong> Rechnung: <span class="math-text">u = a + b + c + d</span><br>
+                    <span class="math-text">u = 8 cm + 3,6 cm + 4 cm + 3,6 cm = 19,2 cm</span></li>
+                    <li><strong>b) Flächeninhalt:</strong> Formel: <span class="math-text">A = (a + c) / 2 &middot; h</span><br>
+                    Einsetzen: <span class="math-text">A = (8 + 4) / 2 &middot; 3</span><br>
+                    Rechnen: <span class="math-text">A = 12 / 2 &middot; 3 = 6 &middot; 3 = 18 cm&sup2;</span></li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-green-200">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" class="form-checkbox h-5 w-5 text-green-600 rounded" onchange="checkConfetti(this)">
+                        <span class="text-green-800 font-bold">Habe ich richtig gelöst!</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Aufgabe 4 -->
+        <div class="bg-white rounded-2xl shadow-md p-6 mb-6 border-l-4 border-orange-400">
+            <h3 class="text-xl font-bold text-gray-800 mb-3">Aufgabe 4: Sachaufgabe – Das städtische Blumenbeet</h3>
+            <div class="text-gray-700 space-y-2 mb-6">
+                <p>Die Stadt plant ein neues Blumenbeet im Kurpark. Das Beet hat die Form einer Raute. Die beiden Diagonalen des Beetes sind <span class="math-text">e = 8 m</span> und <span class="math-text">f = 6 m</span> lang. Die äußere Seitenlänge des Beetes beträgt <span class="math-text">a = 5 m</span>.</p>
+                <ul class="list-[lower-alpha] pl-5 space-y-2 mt-3">
+                    <li><strong>Konstruktion:</strong> Zeichne einen Plan des Beetes maßstabsgetreu in dein Heft. Wähle den Maßstab 1 cm &equiv; 1 m.</li>
+                    <li><strong>Umfang:</strong> Das Beet soll einen kleinen Schutzzaun bekommen. Wie viele Meter Zaun muss die Stadt kaufen?</li>
+                    <li><strong>Fläche:</strong> Das Beet soll mit frischer Blumenerde aufgefüllt werden. Ein großer Sack Erde reicht für genau 4 m&sup2;. Berechne zuerst die Fläche des Beetes und entscheide dann durch eine Rechnung, wie viele Säcke Erde die Stadt kaufen muss.</li>
+                </ul>
+            </div>
+            
+            <button onclick="toggleSolution('sol4', this)" class="bg-orange-100 text-orange-700 hover:bg-orange-200 font-bold py-2 px-4 rounded-lg transition duration-200 flex items-center">
+                <i class="fa-solid fa-eye mr-2"></i> Lösung anzeigen
+            </button>
+            
+            <div id="sol4" class="solution-content bg-green-50 border border-green-200 rounded-xl p-5">
+                <h4 class="font-bold text-green-800 mb-2"><i class="fa-solid fa-check-circle mr-2"></i>Lösung:</h4>
+                <ul class="list-disc pl-5 space-y-3 text-gray-700">
+                    <li><strong>a) Konstruktion:</strong> Du hast im Maßstab 1 cm &equiv; 1 m gezeichnet. Deine Diagonalen im Heft sind also 8 cm und 6 cm lang und kreuzen sich genau in der Mitte in einem rechten Winkel.</li>
+                    <li><strong>b) Umfang (Zaun):</strong> <br>
+                    Formel: <span class="math-text">u = a + b + c + d</span><br>
+                    Rechnung: <span class="math-text">u = 5 m + 5 m + 5 m + 5 m = 20 m</span>.<br>
+                    Die Stadt muss <strong>20 Meter</strong> Zaun kaufen.</li>
+                    <li><strong>c) Fläche (Erde):</strong><br>
+                    Formel für die Raute: <span class="math-text">A = (e &middot; f) / 2</span><br>
+                    Rechnung: <span class="math-text">A = (8 m &middot; 6 m) / 2 = 24 m&sup2;</span>.<br>
+                    Anzahl der Säcke: <span class="math-text">24 m&sup2; : 4 m&sup2; = 6</span>. <br>
+                    Die Stadt muss <strong>6 Säcke</strong> Blumenerde kaufen.</li>
+                </ul>
+                <div class="mt-4 pt-4 border-t border-green-200">
+                    <label class="flex items-center space-x-3 cursor-pointer">
+                        <input type="checkbox" class="form-checkbox h-5 w-5 text-green-600 rounded" onchange="checkConfetti(this)">
+                        <span class="text-green-800 font-bold">Habe ich richtig gelöst!</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center text-gray-500 pb-10">
+            <p>Viel Erfolg bei der Vorbereitung! Du schaffst das! <i class="fa-solid fa-thumbs-up ml-1"></i></p>
+        </footer>
+
+    </div>
+
+    <script>
+        function toggleSolution(solId, btnElement) {
+            const solDiv = document.getElementById(solId);
+            if (solDiv.classList.contains('open')) {
+                solDiv.classList.remove('open');
+                btnElement.innerHTML = '<i class="fa-solid fa-eye mr-2"></i> Lösung anzeigen';
+            } else {
+                solDiv.classList.add('open');
+                btnElement.innerHTML = '<i class="fa-solid fa-eye-slash mr-2"></i> Lösung verbergen';
+            }
+        }
+
+        function checkConfetti(checkbox) {
+            if(checkbox.checked) {
+                const container = checkbox.closest('.solution-content');
+                container.style.transform = 'scale(1.02)';
+                container.style.boxShadow = '0 10px 15px -3px rgba(16, 185, 129, 0.2)';
+                setTimeout(() => {
+                    container.style.transform = 'scale(1)';
+                    container.style.boxShadow = '';
+                }, 300);
+            }
+        }
+    </script>
+</body>
+</html>
